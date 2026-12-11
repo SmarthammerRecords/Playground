@@ -340,3 +340,8 @@ button.play-badge:hover { transform: scale(1.1); }
 
 .soon-canvas { width: 108px; height: 192px; border-radius: 14px; object-fit: cover; background: #1b1b27; box-shadow: 0 12px 34px rgba(0,0,0,.55); flex: none; }
 @media (max-width: 700px) { .soon-canvas { width: 96px; height: 170px; } }
+
+.soon-media { display: flex; gap: 12px; align-items: flex-end; flex: none; }
+.soon-cover { display: block; width: 150px; height: 150px; border-radius: 14px; object-fit: cover; box-shadow: 0 12px 34px rgba(0,0,0,.55); }
+.soon-media .soon-canvas { width: 84px; height: 150px; }
+@media (max-width: 700px) { .soon-cover { width: 124px; height: 124px; } .soon-media .soon-canvas { width: 70px; height: 124px; } }
