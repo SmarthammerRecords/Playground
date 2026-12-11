@@ -63,6 +63,25 @@
     </div>
   </section>
 
+  <!-- DEMNAECHST (Vorankuendigung): erst sichtbar, wenn "hidden" entfernt und data-date gesetzt ist -->
+  <section class="soon" id="demnaechst" hidden data-date="" data-link-after="">
+    <div class="soon-inner">
+      <img class="soon-cover" alt="" width="120" height="120">
+      <div class="soon-text">
+        <p class="eyebrow">Demnächst</p>
+        <h2 class="soon-title">Titel</h2>
+        <p class="soon-meta">Artist · Datum</p>
+      </div>
+      <div class="countdown" role="timer" aria-label="Countdown bis zur Veröffentlichung">
+        <div><b data-unit="d">00</b><span>Tage</span></div>
+        <div><b data-unit="h">00</b><span>Std</span></div>
+        <div><b data-unit="m">00</b><span>Min</span></div>
+        <div><b data-unit="s">00</b><span>Sek</span></div>
+      </div>
+      <a class="btn soon-btn" href="#" target="_blank" rel="noopener">Pre-Save</a>
+    </div>
+  </section>
+
   <!-- APRES-SKI -->
   <section class="ski" id="apres-ski">
     <div class="snow" aria-hidden="true"></div>
@@ -310,6 +329,42 @@
       box.appendChild(f);
     });
   });
+</script>
+
+<script>
+  // Vorankündigung mit Countdown
+  (function () {
+    var box = document.getElementById('demnaechst');
+    if (!box || !box.dataset.date) return;
+    var target = new Date(box.dataset.date).getTime();
+    if (isNaN(target)) return;
+    var cover = box.querySelector('.soon-cover');
+    if (cover && !cover.getAttribute('src')) cover.remove();
+    var units = {};
+    box.querySelectorAll('[data-unit]').forEach(function (e) { units[e.dataset.unit] = e; });
+    var cd = box.querySelector('.countdown');
+    var btn = box.querySelector('.soon-btn');
+    var eyebrow = box.querySelector('.eyebrow');
+    function pad(n) { return String(n).padStart(2, '0'); }
+    function tick() {
+      var left = target - Date.now();
+      if (left <= 0) {
+        cd.hidden = true;
+        eyebrow.textContent = 'Jetzt erhältlich';
+        if (box.dataset.linkAfter) { btn.href = box.dataset.linkAfter; btn.textContent = 'Jetzt anhören'; }
+        clearInterval(timer);
+        return;
+      }
+      var s = Math.floor(left / 1000);
+      units.d.textContent = pad(Math.floor(s / 86400));
+      units.h.textContent = pad(Math.floor(s % 86400 / 3600));
+      units.m.textContent = pad(Math.floor(s % 3600 / 60));
+      units.s.textContent = pad(s % 60);
+    }
+    var timer = setInterval(tick, 1000);
+    tick();
+    box.hidden = false;
+  })();
 </script>
 </body>
 </html>
