@@ -337,9 +337,8 @@ button.play-badge:hover { transform: scale(1.1); }
 .soon-card { display: flex; flex-direction: column; background: rgba(255, 255, 255, .05); border: 1px solid var(--line); border-radius: var(--radius); padding: 16px; }
 .soon-media { display: flex; gap: 12px; align-items: flex-end; margin-bottom: 14px; }
 .soon-cover { display: block; width: 150px; height: 150px; border-radius: 14px; object-fit: cover; box-shadow: 0 12px 34px rgba(0,0,0,.55); }
-.soon-canvas { width: 84px; height: 150px; border-radius: 14px; object-fit: cover; background: #1b1b27; box-shadow: 0 12px 34px rgba(0,0,0,.55); }
 .soon-title { font-size: 1.25rem; line-height: 1.2; }
 .soon-meta { color: var(--muted); margin: 4px 0 16px; }
 .soon-btn { margin-top: auto; align-self: flex-start; }
 @media (max-width: 1050px) { .soon-inner { grid-template-columns: 1fr; } }
-@media (max-width: 700px) { .soon-cards { grid-template-columns: 1fr; } .countdown { width: 100%; } .countdown div { flex: 1; min-width: 0; } .soon-btn { width: 100%; text-align: center; } .soon-cover { width: 124px; height: 124px; } .soon-canvas { width: 70px; height: 124px; } }
+@media (max-width: 700px) { .soon-cards { grid-template-columns: 1fr; } .countdown { width: 100%; } .countdown div { flex: 1; min-width: 0; } .soon-btn { width: 100%; text-align: center; } .soon-cover { width: 124px; height: 124px; } }
