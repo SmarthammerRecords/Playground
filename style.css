@@ -238,3 +238,4 @@ h2 { font-size: clamp(2rem, 5vw, 3.4rem); line-height: 1.08; letter-spacing: -.0
 .legal ul { color: var(--muted); margin: 8px 0 8px 22px; }
 .legal li { margin: 4px 0; }
 .legal code { color: var(--text); }
+.nowrap { white-space: nowrap; }
