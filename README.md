@@ -20,6 +20,7 @@ Die Startseite stellt das Label modern dar:
 ├── index.html      # Startseite
 ├── impressum.html  # Impressum
 ├── datenschutz.html # Datenschutzerklärung
+├── assets/logo-mark.svg # Logo (Entwurf)
 ├── style.css       # Design (dunkles Theme, responsive)
 └── README.md
 ```
@@ -57,7 +58,8 @@ Nach kurzer Zeit ist die Seite unter `https://smarthammerrecords.github.io/Playg
 
 - [x] Kontakt-E-Mail und Impressum eingetragen
 - [ ] Links zu Instagram, TikTok und Spotify ergänzen
-- [ ] Logo und Artist-Bilder einbinden
+- [x] Logo (Entwurf als SVG)
+- [ ] Artist-Bilder lokal speichern
 
 ## Lizenz
 
