@@ -302,7 +302,7 @@ button.play-badge:hover { transform: scale(1.1); }
 .ski h2 { font-size: clamp(2.4rem, 6.5vw, 5rem); line-height: 1; margin-bottom: 18px; }
 .outline-ice { color: transparent; -webkit-text-stroke: 2px #8fd3ff; }
 .ski-lead { color: #b6c9dd; font-size: 1.15rem; margin-bottom: 28px; }
-.ski-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 22px; }
+.ski-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 18px; }
 .ski-card { display: block; background: rgba(255, 255, 255, .06); border: 1px solid rgba(150, 215, 255, .2); border-radius: var(--radius); padding: 12px; transition: transform .25s, border-color .25s; }
 .ski-card:hover { transform: translateY(-6px); border-color: #8fd3ff; }
 .ski-img { position: relative; display: block; aspect-ratio: 16/9; border-radius: 12px; overflow: hidden; margin-bottom: 12px; background: #1b2a3d; }
@@ -317,6 +317,7 @@ button.play-badge:hover { transform: scale(1.1); }
   background-image: radial-gradient(2px 2px at 10% 20%, #fff, transparent), radial-gradient(3px 3px at 30% 60%, #fff, transparent), radial-gradient(2px 2px at 50% 30%, #fff, transparent), radial-gradient(3px 3px at 70% 80%, #fff, transparent), radial-gradient(2px 2px at 85% 40%, #fff, transparent), radial-gradient(2px 2px at 20% 90%, #fff, transparent), radial-gradient(3px 3px at 92% 10%, #fff, transparent), radial-gradient(2px 2px at 60% 10%, #fff, transparent);
   background-size: 420px 420px; animation: snow 18s linear infinite; }
 @keyframes snow { to { background-position: 60px 420px; } }
-@media (max-width: 1000px) { .ski-grid { grid-template-columns: repeat(2, 1fr); } }
+@media (max-width: 1250px) { .ski-grid { grid-template-columns: repeat(3, 1fr); } }
+@media (max-width: 760px) { .ski-grid { grid-template-columns: repeat(2, 1fr); } }
 @media (max-width: 560px) { .ski-grid { grid-template-columns: 1fr; } }
 @media (prefers-reduced-motion: reduce) { .snow { animation: none; } }
