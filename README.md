@@ -9,6 +9,7 @@ Website des Musiklabels **Smarthammer Records** – dem offiziellen Zuhause für
 Die Startseite stellt das Label modern dar:
 
 - **Hero** mit Slogan, animiertem Equalizer und Laufband
+- **Après-Ski Hits 2026/27** mit Songs von Freddi Smart
 - **Releases** mit den neuesten Videos
 - **Artists:** Freddi Smart, DJ Fred von Malle, NEVARA, FS Maverick und Frédéric Malin & sein Salonorchester (alle virtuell)
 - **Videos** mit eingebettetem YouTube-Player
