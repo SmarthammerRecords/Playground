@@ -43,13 +43,14 @@
     </div>
     <aside class="feature">
       <p class="eyebrow">Neuester Release</p>
-      <a class="feature-cover" href="https://www.youtube.com/watch?v=v00NwFVNnoA" target="_blank" rel="noopener" aria-label="Nach’m Regen kimmt die Sunn auf YouTube ansehen">
+      <div class="feature-cover" data-embed="v00NwFVNnoA" data-title="Freddi Smart – Nach’m Regen kimmt die Sunn">
         <img src="assets/releases/v00NwFVNnoA.jpg" alt="Cover: Nach’m Regen kimmt die Sunn" width="1280" height="720">
-        <span class="play-badge" aria-hidden="true"></span>
-      </a>
+        <button class="play-badge" type="button" aria-label="Video abspielen: Nach’m Regen kimmt die Sunn"></button>
+      </div>
       <h3>Nach’m Regen kimmt die Sunn</h3>
       <p class="meta">Freddi Smart · Video</p>
-      <a class="link" href="https://www.youtube.com/watch?v=v00NwFVNnoA" target="_blank" rel="noopener">Jetzt ansehen →</a>
+      <a class="link" href="https://www.youtube.com/watch?v=v00NwFVNnoA" target="_blank" rel="noopener">Auf YouTube ansehen →</a>
+      <p class="consent-note">Mit Klick auf Play wird das Video von YouTube geladen und es werden Daten an YouTube übertragen. <a href="datenschutz.html#youtube">Mehr dazu</a></p>
     </aside>
     </div>
     <div class="marquee" aria-hidden="true">
@@ -197,10 +198,10 @@
       <h2>Videos &amp; Shorts</h2>
     </div>
     <div class="video-panel">
-      <div class="video-frame" id="video" data-id="v00NwFVNnoA" data-title="Freddi Smart – Nach’m Regen kimmt die Sunn">
+      <div class="video-frame" data-embed="v00NwFVNnoA" data-title="Freddi Smart – Nach’m Regen kimmt die Sunn">
         <div class="video-consent">
           <img class="video-poster" src="assets/releases/v00NwFVNnoA.jpg" alt="" loading="lazy">
-          <button class="play" id="video-load" type="button" aria-label="Video laden"><span></span></button>
+          <button class="play" type="button" aria-label="Video laden"><span></span></button>
           <p><strong>Video laden</strong><br>Beim Laden werden Daten an YouTube (Google) übertragen.<br><a href="datenschutz.html#youtube">Mehr in der Datenschutzerklärung</a></p>
         </div>
       </div>
@@ -253,21 +254,20 @@
 </footer>
 
 <script>
-  // YouTube-Video erst nach Klick laden (Datenschutz)
-  (function () {
-    var box = document.getElementById('video');
-    var btn = document.getElementById('video-load');
-    if (!box || !btn) return;
+  // YouTube-Videos erst nach Klick laden (Datenschutz)
+  document.querySelectorAll('[data-embed]').forEach(function (box) {
+    var btn = box.querySelector('button');
+    if (!btn) return;
     btn.addEventListener('click', function () {
       var f = document.createElement('iframe');
-      f.src = 'https://www.youtube-nocookie.com/embed/' + box.dataset.id + '?autoplay=1';
+      f.src = 'https://www.youtube-nocookie.com/embed/' + box.dataset.embed + '?autoplay=1&rel=0&playsinline=1';
       f.title = box.dataset.title;
       f.allow = 'accelerometer; autoplay; encrypted-media; picture-in-picture; fullscreen';
       f.allowFullscreen = true;
       box.innerHTML = '';
       box.appendChild(f);
     });
-  })();
+  });
 </script>
 </body>
 </html>
