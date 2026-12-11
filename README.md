@@ -10,7 +10,7 @@ Die Startseite stellt das Label modern dar:
 
 - **Hero** mit Slogan, animiertem Equalizer und Laufband
 - **Releases** mit den neuesten Videos
-- **Artists:** Freddi Smart und DJ Fred von Malle
+- **Artists:** Freddi Smart, DJ Fred von Malle, NEVARA, FS Maverick und Frédéric Malin & sein Salonorchester (alle virtuell)
 - **Videos** mit eingebettetem YouTube-Player
 - **Label** und **Kontakt**
 
