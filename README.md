@@ -59,7 +59,7 @@ Nach kurzer Zeit ist die Seite unter `https://smarthammerrecords.github.io/Playg
 - [x] Kontakt-E-Mail und Impressum eingetragen
 - [ ] Links zu Instagram, TikTok und Spotify ergänzen
 - [x] Logo (Entwurf als SVG)
-- [ ] Artist-Bilder lokal speichern
+- [x] Artist- und Release-Bilder lokal gespeichert (`assets/`)
 
 ## Lizenz
 
