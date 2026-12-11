@@ -322,26 +322,24 @@ button.play-badge:hover { transform: scale(1.1); }
 @media (max-width: 560px) { .ski-grid { grid-template-columns: 1fr; } }
 @media (prefers-reduced-motion: reduce) { .snow { animation: none; } }
 
-/* Demnächst / Countdown */
-.soon { padding: 26px clamp(20px, 5vw, 64px); background: linear-gradient(90deg, #1a0f12, #1d1409); border-block: 1px solid rgba(255, 176, 32, .25); }
+/* Demnächst: gemeinsamer Countdown + zwei Release-Karten */
+.soon { padding: 34px clamp(20px, 5vw, 64px); background: linear-gradient(90deg, #1a0f12, #1d1409); border-block: 1px solid rgba(255, 176, 32, .25); }
 .soon[hidden] { display: none; }
-.soon-inner { max-width: 1280px; margin: 0 auto; display: flex; align-items: center; gap: 28px; flex-wrap: wrap; }
-.soon-cover { width: 96px; height: 96px; border-radius: 12px; object-fit: cover; box-shadow: 0 10px 30px rgba(0,0,0,.5); }
-.soon-text { flex: 1 1 240px; min-width: 0; }
-.soon .eyebrow { margin-bottom: 6px; }
-.soon-title { font-size: clamp(1.4rem, 3.4vw, 2.1rem); line-height: 1.1; }
-.soon-meta { color: var(--muted); margin-top: 4px; }
+.soon-inner { max-width: 1280px; margin: 0 auto; display: grid; grid-template-columns: .8fr 1.6fr; gap: clamp(24px, 4vw, 56px); align-items: center; }
+.soon .eyebrow { margin-bottom: 8px; }
+.soon-date { font-size: clamp(1.8rem, 3.6vw, 2.8rem); line-height: 1.05; margin-bottom: 20px; }
 .countdown { display: flex; gap: 10px; }
 .countdown[hidden] { display: none; }
 .countdown div { min-width: 64px; text-align: center; padding: 10px 8px; border-radius: 12px; background: rgba(255, 255, 255, .06); border: 1px solid var(--line); }
 .countdown b { display: block; font-size: 1.7rem; font-variant-numeric: tabular-nums; line-height: 1.1; color: var(--accent-2); }
 .countdown span { font-size: .68rem; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); }
-@media (max-width: 700px) { .soon-inner { gap: 18px; } .countdown { width: 100%; } .countdown div { flex: 1; min-width: 0; } .soon-btn { width: 100%; text-align: center; } }
-
-.soon-canvas { width: 108px; height: 192px; border-radius: 14px; object-fit: cover; background: #1b1b27; box-shadow: 0 12px 34px rgba(0,0,0,.55); flex: none; }
-@media (max-width: 700px) { .soon-canvas { width: 96px; height: 170px; } }
-
-.soon-media { display: flex; gap: 12px; align-items: flex-end; flex: none; }
+.soon-cards { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+.soon-card { display: flex; flex-direction: column; background: rgba(255, 255, 255, .05); border: 1px solid var(--line); border-radius: var(--radius); padding: 16px; }
+.soon-media { display: flex; gap: 12px; align-items: flex-end; margin-bottom: 14px; }
 .soon-cover { display: block; width: 150px; height: 150px; border-radius: 14px; object-fit: cover; box-shadow: 0 12px 34px rgba(0,0,0,.55); }
-.soon-media .soon-canvas { width: 84px; height: 150px; }
-@media (max-width: 700px) { .soon-cover { width: 124px; height: 124px; } .soon-media .soon-canvas { width: 70px; height: 124px; } }
+.soon-canvas { width: 84px; height: 150px; border-radius: 14px; object-fit: cover; background: #1b1b27; box-shadow: 0 12px 34px rgba(0,0,0,.55); }
+.soon-title { font-size: 1.25rem; line-height: 1.2; }
+.soon-meta { color: var(--muted); margin: 4px 0 16px; }
+.soon-btn { margin-top: auto; align-self: flex-start; }
+@media (max-width: 1050px) { .soon-inner { grid-template-columns: 1fr; } }
+@media (max-width: 700px) { .soon-cards { grid-template-columns: 1fr; } .countdown { width: 100%; } .countdown div { flex: 1; min-width: 0; } .soon-btn { width: 100%; text-align: center; } .soon-cover { width: 124px; height: 124px; } .soon-canvas { width: 70px; height: 124px; } }

@@ -64,24 +64,37 @@
   </section>
 
   <!-- DEMNAECHST (Vorankuendigung): data-date = Veroeffentlichung; Loop-Video (Canvas) links -->
-  <section class="soon" id="demnaechst" data-date="2026-12-18T00:00:00+01:00" data-link-after="https://distrokid.com/hyperfollow/freddismart/da-wuide-stoabock-von-tirol?ref=release">
+  <section class="soon" id="demnaechst" data-date="2026-12-18T00:00:00+01:00">
     <div class="soon-inner">
-      <div class="soon-media">
-        <img class="soon-cover" src="assets/releases/da-wuide-stoabock-von-tirol.jpg" alt="Cover: Da wuide Stoabock von Tirol – Freddi Smart" width="640" height="640">
-        <video class="soon-canvas" src="assets/video/stoabock-canvas.mp4" poster="assets/releases/stoabock-canvas-poster.jpg" width="360" height="640" muted loop playsinline autoplay preload="metadata" aria-hidden="true"></video>
-      </div>
-      <div class="soon-text">
+      <div class="soon-intro">
         <p class="eyebrow">Demnächst</p>
-        <h2 class="soon-title">Da wuide Stoabock von Tirol</h2>
-        <p class="soon-meta">Freddi Smart · 18. Dezember 2026</p>
+        <h2 class="soon-date">18. Dezember 2026</h2>
+        <div class="countdown" role="timer" aria-label="Countdown bis zur Veröffentlichung">
+          <div><b data-unit="d">00</b><span>Tage</span></div>
+          <div><b data-unit="h">00</b><span>Std</span></div>
+          <div><b data-unit="m">00</b><span>Min</span></div>
+          <div><b data-unit="s">00</b><span>Sek</span></div>
+        </div>
       </div>
-      <div class="countdown" role="timer" aria-label="Countdown bis zur Veröffentlichung">
-        <div><b data-unit="d">00</b><span>Tage</span></div>
-        <div><b data-unit="h">00</b><span>Std</span></div>
-        <div><b data-unit="m">00</b><span>Min</span></div>
-        <div><b data-unit="s">00</b><span>Sek</span></div>
+      <div class="soon-cards">
+        <article class="soon-card">
+          <div class="soon-media">
+            <img class="soon-cover" src="assets/releases/da-wuide-stoabock-von-tirol.jpg" alt="Cover: Da wuide Stoabock von Tirol – Freddi Smart" width="640" height="640">
+            <video class="soon-canvas" src="assets/video/stoabock-canvas.mp4" poster="assets/releases/stoabock-canvas-poster.jpg" width="360" height="640" muted loop playsinline autoplay preload="metadata" aria-hidden="true"></video>
+          </div>
+          <h3 class="soon-title">Da wuide Stoabock von Tirol</h3>
+          <p class="soon-meta">Freddi Smart</p>
+          <a class="btn soon-btn" href="https://distrokid.com/hyperfollow/freddismart/da-wuide-stoabock-von-tirol?ref=release" target="_blank" rel="noopener">Pre-Save</a>
+        </article>
+        <article class="soon-card">
+          <div class="soon-media">
+            <img class="soon-cover" src="assets/releases/sueper-dupa-dupa-girl.jpg" alt="Cover: Süper Dupa Dupa Girl (feat. AK-XEL) – DJ Fred von Malle" width="333" height="333">
+          </div>
+          <h3 class="soon-title">Süper Dupa Dupa Girl <span class="nowrap">(feat. AK-XEL)</span></h3>
+          <p class="soon-meta">DJ Fred von Malle</p>
+          <a class="btn soon-btn" href="https://distrokid.com/hyperfollow/djfredvonmalle/sper-dupa-dupa-girl-feat-ak-xel?ref=release" target="_blank" rel="noopener">Pre-Save</a>
+        </article>
       </div>
-      <a class="btn soon-btn" href="https://distrokid.com/hyperfollow/freddismart/da-wuide-stoabock-von-tirol?ref=release" target="_blank" rel="noopener">Pre-Save</a>
     </div>
   </section>
 
@@ -351,7 +364,6 @@
     var units = {};
     box.querySelectorAll('[data-unit]').forEach(function (e) { units[e.dataset.unit] = e; });
     var cd = box.querySelector('.countdown');
-    var btn = box.querySelector('.soon-btn');
     var eyebrow = box.querySelector('.eyebrow');
     function pad(n) { return String(n).padStart(2, '0'); }
     function tick() {
@@ -359,7 +371,7 @@
       if (left <= 0) {
         cd.hidden = true;
         eyebrow.textContent = 'Jetzt erhältlich';
-        if (box.dataset.linkAfter) { btn.href = box.dataset.linkAfter; btn.textContent = 'Jetzt anhören'; }
+        box.querySelectorAll('.soon-btn').forEach(function (b) { b.textContent = 'Jetzt anhören'; });
         clearInterval(timer);
         return;
       }
