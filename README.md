@@ -19,6 +19,7 @@ Die Startseite stellt das Label modern dar:
 ```
 ├── index.html      # Startseite
 ├── impressum.html  # Impressum
+├── datenschutz.html # Datenschutzerklärung
 ├── style.css       # Design (dunkles Theme, responsive)
 └── README.md
 ```

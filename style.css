@@ -231,3 +231,10 @@ h2 { font-size: clamp(2rem, 5vw, 3.4rem); line-height: 1.08; letter-spacing: -.0
 @media (max-width: 1250px) { .artists { grid-template-columns: repeat(3, 1fr); } }
 @media (max-width: 1000px) { .releases { grid-template-columns: repeat(2, 1fr); } .artists { grid-template-columns: repeat(2, 1fr); } }
 @media (max-width: 560px)  { .releases, .artists { grid-template-columns: 1fr; } }
+
+.video-consent { height: 100%; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 16px; text-align: center; padding: 20px; color: var(--muted); font-size: .9rem; background: linear-gradient(135deg, #1b1b27, #101017); }
+.video-consent strong { color: var(--text); font-size: 1.1rem; }
+.video-consent a { color: var(--accent-2); border-bottom: 1px solid currentColor; }
+.legal ul { color: var(--muted); margin: 8px 0 8px 22px; }
+.legal li { margin: 4px 0; }
+.legal code { color: var(--text); }

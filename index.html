@@ -186,8 +186,11 @@
       <h2>Videos &amp; Shorts</h2>
     </div>
     <div class="video-panel">
-      <div class="video-frame">
-        <iframe src="https://www.youtube-nocookie.com/embed/v00NwFVNnoA" title="Freddi Smart – Nach’m Regen kimmt die Sunn" loading="lazy" allow="accelerometer; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>
+      <div class="video-frame" id="video" data-id="v00NwFVNnoA" data-title="Freddi Smart – Nach’m Regen kimmt die Sunn">
+        <div class="video-consent">
+          <button class="play" id="video-load" type="button" aria-label="Video laden"><span></span></button>
+          <p><strong>Video laden</strong><br>Beim Laden werden Daten an YouTube (Google) übertragen.<br><a href="datenschutz.html#youtube">Mehr in der Datenschutzerklärung</a></p>
+        </div>
       </div>
       <div class="video-side">
         <h3>Folge uns auf YouTube</h3>
@@ -232,9 +235,27 @@
     <a href="#">TikTok</a>
     <a href="#">Spotify</a>
     <a href="impressum.html">Impressum</a>
+    <a href="datenschutz.html">Datenschutz</a>
   </nav>
   <p class="copy">© 2026 Smarthammer Records. Alle Rechte vorbehalten.</p>
 </footer>
 
+<script>
+  // YouTube-Video erst nach Klick laden (Datenschutz)
+  (function () {
+    var box = document.getElementById('video');
+    var btn = document.getElementById('video-load');
+    if (!box || !btn) return;
+    btn.addEventListener('click', function () {
+      var f = document.createElement('iframe');
+      f.src = 'https://www.youtube-nocookie.com/embed/' + box.dataset.id + '?autoplay=1';
+      f.title = box.dataset.title;
+      f.allow = 'accelerometer; autoplay; encrypted-media; picture-in-picture; fullscreen';
+      f.allowFullscreen = true;
+      box.innerHTML = '';
+      box.appendChild(f);
+    });
+  })();
+</script>
 </body>
 </html>
