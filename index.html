@@ -63,10 +63,10 @@
     </div>
   </section>
 
-  <!-- DEMNAECHST (Vorankuendigung): data-date = Veroeffentlichung; Cover: <img class="soon-cover" src="assets/releases/..."> ergaenzen -->
+  <!-- DEMNAECHST (Vorankuendigung): data-date = Veroeffentlichung; Loop-Video (Canvas) links -->
   <section class="soon" id="demnaechst" data-date="2026-12-18T00:00:00+01:00" data-link-after="https://distrokid.com/hyperfollow/freddismart/da-wuide-stoabock-von-tirol?ref=release">
     <div class="soon-inner">
-      <img class="soon-cover" alt="" width="120" height="120">
+      <video class="soon-canvas" src="assets/video/stoabock-canvas.mp4" poster="assets/releases/stoabock-canvas-poster.jpg" width="360" height="640" muted loop playsinline autoplay preload="metadata" aria-hidden="true"></video>
       <div class="soon-text">
         <p class="eyebrow">Demnächst</p>
         <h2 class="soon-title">Da wuide Stoabock von Tirol</h2>
@@ -332,14 +332,19 @@
 </script>
 
 <script>
+  // Loop-Video nicht automatisch abspielen, wenn Bewegung reduziert werden soll
+  (function () {
+    var v = document.querySelector('.soon-canvas');
+    if (v && window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      v.removeAttribute('autoplay'); v.pause();
+    }
+  })();
   // Vorankündigung mit Countdown
   (function () {
     var box = document.getElementById('demnaechst');
     if (!box || !box.dataset.date) return;
     var target = new Date(box.dataset.date).getTime();
     if (isNaN(target)) return;
-    var cover = box.querySelector('.soon-cover');
-    if (cover && !cover.getAttribute('src')) cover.remove();
     var units = {};
     box.querySelectorAll('[data-unit]').forEach(function (e) { units[e.dataset.unit] = e; });
     var cd = box.querySelector('.countdown');
