@@ -17,8 +17,9 @@ Die Startseite stellt das Label modern dar:
 ## Projektstruktur
 
 ```
-├── index.html   # Seiteninhalt
-├── style.css    # Design (dunkles Theme, responsive)
+├── index.html      # Startseite
+├── impressum.html  # Impressum
+├── style.css       # Design (dunkles Theme, responsive)
 └── README.md
 ```
 
@@ -53,7 +54,7 @@ Nach kurzer Zeit ist die Seite unter `https://smarthammerrecords.github.io/Playg
 
 ## Noch offen
 
-- [ ] Echte Kontakt-E-Mail eintragen (aktuell `info@example.com`)
+- [x] Kontakt-E-Mail und Impressum eingetragen
 - [ ] Links zu Instagram, TikTok und Spotify ergänzen
 - [ ] Logo und Artist-Bilder einbinden
 
