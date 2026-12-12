@@ -193,7 +193,7 @@ h2 { font-size: clamp(2rem, 5vw, 3.4rem); line-height: 1.08; letter-spacing: -.0
 
 /* Responsive */
 @media (max-width: 860px) {
-  .nav nav a:not(.btn) { display: none; }
+  .nav nav > a:not(.btn) { display: none; }
   .eq { opacity: .25; right: 10px; }
   .video-panel, .about { grid-template-columns: 1fr; }
 }
@@ -342,3 +342,9 @@ button.play-badge:hover { transform: scale(1.1); }
 .soon-btn { margin-top: auto; align-self: flex-start; }
 @media (max-width: 1050px) { .soon-inner { grid-template-columns: 1fr; } }
 @media (max-width: 700px) { .soon-cards { grid-template-columns: 1fr; } .countdown { width: 100%; } .countdown div { flex: 1; min-width: 0; } .soon-btn { width: 100%; text-align: center; } .soon-cover { width: 124px; height: 124px; } }
+
+/* Sprachumschalter */
+.lang { display: inline-flex; border: 1px solid rgba(255,255,255,.22); border-radius: 999px; overflow: hidden; font-size: .78rem; font-weight: 700; letter-spacing: .06em; }
+.lang a { padding: .35rem .65rem; color: inherit; opacity: .7; }
+.lang a:hover { opacity: 1; }
+.lang a[aria-current="true"] { background: var(--accent); color: #fff; opacity: 1; }

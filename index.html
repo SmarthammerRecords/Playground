@@ -5,9 +5,20 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Smarthammer Records – Independent Music Label</title>
   <meta name="description" content="Smarthammer Records ist ein unabhängiges Musiklabel. Neue Releases, Artists und Videos.">
+  <link rel="canonical" href="https://smarthammerrecords.github.io/Playground/">
+  <link rel="alternate" hreflang="de" href="https://smarthammerrecords.github.io/Playground/">
+  <link rel="alternate" hreflang="en" href="https://smarthammerrecords.github.io/Playground/en/">
+  <link rel="alternate" hreflang="x-default" href="https://smarthammerrecords.github.io/Playground/">
+  <script>
+    // Auto-Erkennung ohne Speicherung: Englisch-Browser -> /en/, ?l=de unterdrückt die Weiterleitung
+    (function () {
+      var l = (navigator.languages && navigator.languages[0]) || navigator.language || '';
+      if (/^en/i.test(l) && !/[?&]l=de\b/.test(location.search)) location.replace('en/' + location.hash);
+    })();
+  </script>
   <meta name="theme-color" content="#0b0b0f">
   <link rel="icon" type="image/svg+xml" href="assets/logo-mark.svg">
-  <link rel="stylesheet" href="style.css?v=20261211">
+  <link rel="stylesheet" href="style.css?v=20261212">
 </head>
 <body>
 
@@ -23,6 +34,7 @@
     <a href="#videos">Videos</a>
     <a href="#about">Label</a>
     <a class="btn btn-small" href="#contact">Kontakt</a>
+    <span class="lang" role="group" aria-label="Sprache"><a href="./?l=de" aria-current="true" lang="de">DE</a><a href="en/" lang="en" hreflang="en" title="English">EN</a></span>
   </nav>
 </header>
 
