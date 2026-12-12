@@ -348,3 +348,27 @@ button.play-badge:hover { transform: scale(1.1); }
 .lang a { padding: .35rem .65rem; color: inherit; opacity: .7; }
 .lang a:hover { opacity: 1; }
 .lang a[aria-current="true"] { background: var(--accent); color: #fff; opacity: 1; }
+
+/* Italo-Pop (Sommer-Farben: Zitronengelb + Mittelmeer-Blau) */
+.italo { position: relative; overflow: hidden; padding: clamp(70px, 10vw, 120px) clamp(20px, 5vw, 64px); background: linear-gradient(180deg, #06243a 0%, #0b4a6f 55%, #08304a 100%); border-block: 1px solid rgba(255, 224, 70, .25); }
+.italo::before { content: ""; position: absolute; width: 700px; height: 700px; left: -250px; top: -300px; background: radial-gradient(circle, rgba(255, 224, 70, .35), transparent 62%); }
+.italo[hidden] { display: none; }
+.italo-inner { position: relative; z-index: 1; max-width: 1280px; margin: 0 auto; }
+.italo-head { max-width: 720px; margin-bottom: 44px; }
+.italo .eyebrow { color: #ffe046; }
+.italo h2 { font-size: clamp(2.4rem, 6.5vw, 5rem); line-height: 1; margin-bottom: 18px; }
+.outline-sun { color: transparent; -webkit-text-stroke: 2px #ffe046; }
+.italo-lead { color: #bcd6e6; font-size: 1.15rem; margin-bottom: 28px; }
+.italo-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; }
+.italo-card { background: rgba(255, 255, 255, .07); border: 1px solid rgba(255, 224, 70, .25); border-radius: var(--radius); padding: 12px; display: flex; flex-direction: column; transition: transform .25s, border-color .25s; }
+.italo-card:hover { transform: translateY(-6px); border-color: #ffe046; }
+.italo-cover { aspect-ratio: 1; border-radius: 12px; overflow: hidden; margin-bottom: 12px; background: linear-gradient(135deg, #ffe046, #1f8fd1); display: grid; place-items: center; padding: 14px; text-align: center; color: #06243a; font-weight: 800; }
+.italo-cover img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.italo-title { font-size: 1.05rem; padding: 0 4px; }
+.italo-meta { color: #9cc0d6; font-size: .85rem; padding: 4px 4px 10px; flex: 1; }
+.italo-meta b { color: #ffe046; font-weight: 700; }
+.italo-btn { align-self: flex-start; margin: 0 4px 4px; }
+.italo-album { border-style: dashed; }
+@media (max-width: 1000px) { .italo-grid { grid-template-columns: repeat(3, 1fr); } }
+@media (max-width: 760px) { .italo-grid { grid-template-columns: repeat(2, 1fr); } }
+@media (max-width: 560px) { .italo-grid { grid-template-columns: 1fr; } }
