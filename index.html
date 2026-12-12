@@ -13,7 +13,7 @@
     // Auto-Erkennung ohne Speicherung: Englisch-Browser -> /en/, ?l=de unterdrückt die Weiterleitung
     (function () {
       var l = (navigator.languages && navigator.languages[0]) || navigator.language || '';
-      if (/^en/i.test(l) && !/[?&]l=de\b/.test(location.search)) location.replace('en/' + location.hash);
+      if (/^en/i.test(l) && !/[?&]l=de\b/.test(location.search)) location.replace('en/index.html' + (/[?&]italo\b/.test(location.search) ? '?italo' : '') + location.hash);
     })();
   </script>
   <meta name="theme-color" content="#0b0b0f">
@@ -35,7 +35,7 @@
     <a href="#videos">Videos</a>
     <a href="#about">Label</a>
     <a class="btn btn-small" href="#contact">Kontakt</a>
-    <span class="lang" role="group" aria-label="Sprache"><a href="./?l=de" aria-current="true" lang="de">DE</a><a href="en/" lang="en" hreflang="en" title="English">EN</a></span>
+    <span class="lang" role="group" aria-label="Sprache"><a href="index.html?l=de" aria-current="true" lang="de">DE</a><a href="en/index.html" lang="en" hreflang="en" title="English">EN</a></span>
   </nav>
 </header>
 
@@ -492,7 +492,7 @@
   (function () {
     var sec = document.getElementById('italo');
     if (!sec) return;
-    var show = Date.now() >= new Date(sec.dataset.showFrom).getTime() || /[?&]italo\b/.test(location.search);
+    var show = Date.now() >= new Date(sec.dataset.showFrom).getTime() || /italo/.test(location.search + location.hash);
     if (!show) return;
     sec.hidden = false;
     document.querySelectorAll('[data-italo-link]').forEach(function (a) { a.hidden = false; });
