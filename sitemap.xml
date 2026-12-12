@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
+  <url>
+    <loc>https://smarthammerrecords.github.io/Playground/</loc>
+    <xhtml:link rel="alternate" hreflang="de" href="https://smarthammerrecords.github.io/Playground/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://smarthammerrecords.github.io/Playground/en/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://smarthammerrecords.github.io/Playground/"/>
+  </url>
+  <url>
+    <loc>https://smarthammerrecords.github.io/Playground/en/</loc>
+    <xhtml:link rel="alternate" hreflang="de" href="https://smarthammerrecords.github.io/Playground/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://smarthammerrecords.github.io/Playground/en/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://smarthammerrecords.github.io/Playground/"/>
+  </url>
+  <url><loc>https://smarthammerrecords.github.io/Playground/impressum.html</loc></url>
+  <url><loc>https://smarthammerrecords.github.io/Playground/datenschutz.html</loc></url>
+</urlset>
