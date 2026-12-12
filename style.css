@@ -348,8 +348,3 @@ button.play-badge:hover { transform: scale(1.1); }
 .lang a { padding: .35rem .65rem; color: inherit; opacity: .7; }
 .lang a:hover { opacity: 1; }
 .lang a[aria-current="true"] { background: var(--accent); color: #fff; opacity: 1; }
-
-/* Abschlusskarte der Après-Ski-Liste */
-.ski-more { display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; gap: 8px; min-height: 120px; border-style: dashed; }
-.ski-more-title { font-size: 1.25rem; font-weight: 800; color: var(--accent-2); }
-.ski-more-sub { font-size: .85rem; opacity: .8; }
