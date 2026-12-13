@@ -23,7 +23,7 @@
   <meta property="og:locale:alternate" content="de_DE">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" type="image/svg+xml" href="../assets/logo-mark.svg">
-  <link rel="stylesheet" href="../style.css?v=20261223">
+  <link rel="stylesheet" href="../style.css?v=20261224">
 </head>
 <body>
 
@@ -457,6 +457,16 @@
   <p class="consent-note">Clicking play loads the video from YouTube and transmits data to YouTube. <a href="../datenschutz.html#youtube">More (privacy policy, German)</a></p>
 </dialog>
 
+<dialog class="video-dialog" id="video-dialog" aria-label="Video">
+  <button class="teaser-close" type="button" aria-label="Close">×</button>
+  <p class="video-dialog-title"></p>
+  <div class="video-dialog-frame">
+    <img src="" alt="" width="720" height="405">
+    <button class="play-badge" type="button" aria-label="Play video"></button>
+  </div>
+  <p class="consent-note">Clicking play loads the video from YouTube and transmits data to YouTube. <a href="../datenschutz.html#youtube">More (privacy policy, German)</a></p>
+  <a class="link video-dialog-yt" href="#" target="_blank" rel="noopener">Watch on YouTube →</a>
+</dialog>
 </main>
 
 <footer class="footer">
@@ -558,6 +568,46 @@
       var f = document.createElement('iframe');
       f.src = 'https://www.youtube-nocookie.com/embed/' + frame.dataset.teaserId + '?autoplay=1&rel=0&playsinline=1';
       f.title = frame.dataset.title;
+      f.allow = 'accelerometer; autoplay; encrypted-media; picture-in-picture; fullscreen';
+      f.allowFullscreen = true;
+      frame.innerHTML = '';
+      frame.appendChild(f);
+    });
+  })();
+</script>
+<script>
+  // Apres-Ski-Songs im Dialog abspielen: YouTube erst nach Klick auf Play laden (Datenschutz)
+  (function () {
+    var dlg = document.getElementById('video-dialog');
+    if (!dlg || !dlg.showModal) return;
+    var frame = dlg.querySelector('.video-dialog-frame');
+    var img = frame.querySelector('img');
+    var initial = frame.innerHTML;
+    var current = null;
+    function reset() { frame.innerHTML = initial; img = frame.querySelector('img'); }
+    document.querySelectorAll('.ski-card').forEach(function (a) {
+      a.addEventListener('click', function (e) {
+        if (e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+        var id;
+        try { id = new URL(a.href).searchParams.get('v'); } catch (x) { return; }
+        if (!id) return;
+        e.preventDefault();
+        current = { id: id, title: a.querySelector('.ski-title').textContent };
+        img.src = a.querySelector('img').src;
+        img.alt = a.querySelector('img').alt;
+        dlg.querySelector('.video-dialog-title').textContent = current.title;
+        dlg.querySelector('.video-dialog-yt').href = a.href;
+        dlg.showModal();
+      });
+    });
+    dlg.querySelector('.teaser-close').addEventListener('click', function () { dlg.close(); });
+    dlg.addEventListener('click', function (e) { if (e.target === dlg) dlg.close(); });
+    dlg.addEventListener('close', reset);
+    frame.addEventListener('click', function (e) {
+      if (!current || !e.target.closest('.play-badge')) return;
+      var f = document.createElement('iframe');
+      f.src = 'https://www.youtube-nocookie.com/embed/' + current.id + '?autoplay=1&rel=0&playsinline=1';
+      f.title = current.title;
       f.allow = 'accelerometer; autoplay; encrypted-media; picture-in-picture; fullscreen';
       f.allowFullscreen = true;
       frame.innerHTML = '';
