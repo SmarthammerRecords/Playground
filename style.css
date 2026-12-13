@@ -237,6 +237,7 @@ h2 { font-size: clamp(2rem, 5vw, 3.4rem); line-height: 1.08; letter-spacing: -.0
 .nowrap { white-space: nowrap; }
 
 /* Hero grid + feature */
+.hero-side { display: grid; gap: 22px; }
 .hero-grid { position: relative; display: grid; grid-template-columns: 1.25fr .75fr; gap: clamp(28px, 5vw, 80px); align-items: center; }
 .feature { background: rgba(22, 22, 31, .75); border: 1px solid var(--line); border-radius: 22px; padding: 18px; backdrop-filter: blur(8px); box-shadow: 0 30px 80px rgba(0,0,0,.45); transform: rotate(1.2deg); transition: transform .3s; }
 .feature:hover { transform: rotate(0) translateY(-4px); }
@@ -387,3 +388,17 @@ button.play-badge:hover { transform: scale(1.1); }
 .teaser-frame .play-badge { position: absolute; left: 50%; top: 50%; width: 72px; height: 72px; margin: -36px 0 0 -36px; }
 .teaser-dialog .consent-note { text-align: center; }
 @media (max-width: 700px) { .soon-actions .btn { flex: 1; text-align: center; } }
+
+/* Teaser-Kachel im Hero */
+.feature-teaser { transform: rotate(-1deg); display: grid; grid-template-columns: 104px 1fr; gap: 18px; align-items: center; }
+.feature-teaser:hover { transform: rotate(0) translateY(-4px); }
+.feature-teaser .eyebrow { margin: 0 0 6px; }
+.feature-teaser h3 { margin: 0 0 2px; }
+.feature-teaser .meta { margin: 0 0 12px; }
+.teaser-thumb { position: relative; display: block; width: 104px; aspect-ratio: 9 / 16; padding: 0; border: 0; border-radius: 12px; overflow: hidden; background: #000; cursor: pointer; }
+.teaser-thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.teaser-thumb .play-badge { width: 44px; height: 44px; margin: -22px 0 0 -22px; }
+.teaser-thumb .play-badge::after { left: 17px; top: 12px; border-left-width: 14px; border-block-width: 10px; }
+.teaser-actions { display: flex; align-items: center; gap: 16px; flex-wrap: wrap; }
+.feature-teaser .teaser-link { margin-left: 0; }
+@media (max-width: 860px) { .hero-side { max-width: 520px; } .feature-teaser { transform: none; order: -1; } }

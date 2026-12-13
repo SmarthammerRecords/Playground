@@ -23,7 +23,7 @@
   <meta property="og:locale:alternate" content="de_DE">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" type="image/svg+xml" href="../assets/logo-mark.svg">
-  <link rel="stylesheet" href="../style.css?v=20261221">
+  <link rel="stylesheet" href="../style.css?v=20261223">
 </head>
 <body>
 
@@ -61,17 +61,34 @@
       </div>
       <a class="avatars" href="#artists" aria-label="Go to the artists"><img src="../assets/artists/freddi-smart.jpg" alt="Freddi Smart" title="Freddi Smart" width="44" height="44"><img src="../assets/artists/dj-fred-von-malle.jpg" alt="DJ Fred von Malle" title="DJ Fred von Malle" width="44" height="44"><img src="../assets/artists/nevara.jpg" alt="NEVARA" title="NEVARA" width="44" height="44"><img src="../assets/artists/fs-maverick.jpg" alt="FS Maverick" title="FS Maverick" width="44" height="44"><img src="../assets/artists/frederic-malin.jpg" alt="Frédéric Malin" title="Frédéric Malin" width="44" height="44"><span>5 artists</span></a>
     </div>
-    <aside class="feature">
-      <p class="eyebrow">Latest release</p>
-      <div class="feature-cover" data-embed="3ypiDgCc-0A" data-title="Freddi Smart – Ischgl Mei Braut (Party Remix)">
-        <img src="../assets/releases/3ypiDgCc-0A.jpg" alt="Cover: Ischgl Mei Braut (Party Remix)" width="1280" height="720">
-        <button class="play-badge" type="button" aria-label="Play video: Ischgl Mei Braut (Party Remix)"></button>
-      </div>
-      <h3>Ischgl Mei Braut (Party Remix)</h3>
-      <p class="meta">Freddi Smart · Party Collection 1</p>
-      <a class="link" href="https://www.youtube.com/watch?v=3ypiDgCc-0A" target="_blank" rel="noopener">Watch on YouTube →</a>
-      <p class="consent-note">Clicking play loads the video from YouTube and transmits data to YouTube. <a href="../datenschutz.html#youtube">More (privacy policy, German)</a></p>
-    </aside>
+    <div class="hero-side">
+      <aside class="feature">
+        <p class="eyebrow">Latest release</p>
+        <div class="feature-cover" data-embed="3ypiDgCc-0A" data-title="Freddi Smart – Ischgl Mei Braut (Party Remix)">
+          <img src="../assets/releases/3ypiDgCc-0A.jpg" alt="Cover: Ischgl Mei Braut (Party Remix)" width="1280" height="720">
+          <button class="play-badge" type="button" aria-label="Play video: Ischgl Mei Braut (Party Remix)"></button>
+        </div>
+        <h3>Ischgl Mei Braut (Party Remix)</h3>
+        <p class="meta">Freddi Smart · Party Collection 1</p>
+        <a class="link" href="https://www.youtube.com/watch?v=3ypiDgCc-0A" target="_blank" rel="noopener">Watch on YouTube →</a>
+        <p class="consent-note">Clicking play loads the video from YouTube and transmits data to YouTube. <a href="../datenschutz.html#youtube">More (privacy policy, German)</a></p>
+      </aside>
+      <aside class="feature feature-teaser" data-release="2026-12-18T00:00:00+01:00" data-now-eyebrow="Out now" data-now-link="Listen now →">
+        <button class="teaser-thumb" type="button" data-teaser-open aria-label="Watch teaser: Süper Dupa Dupa Girl">
+          <img src="../assets/releases/teaser-sueper-dupa-dupa-girl.jpg" alt="" width="360" height="640">
+          <span class="play-badge" aria-hidden="true"></span>
+        </button>
+        <div class="teaser-text">
+          <p class="eyebrow">Coming soon · December 18</p>
+          <h3>Süper Dupa Dupa Girl</h3>
+          <p class="meta">DJ Fred von Malle feat. AK-XEL</p>
+          <div class="teaser-actions">
+            <button class="btn btn-small" type="button" data-teaser-open>▶ Watch teaser</button>
+            <a class="link teaser-link" href="https://distrokid.com/hyperfollow/djfredvonmalle/sper-dupa-dupa-girl-feat-ak-xel?ref=release" target="_blank" rel="noopener">Pre-save →</a>
+          </div>
+        </div>
+      </aside>
+    </div>
     </div>
     <div class="marquee" aria-hidden="true">
       <div class="marquee-track">
@@ -528,6 +545,11 @@
     document.querySelectorAll('[data-teaser-open]').forEach(function (b) {
       b.addEventListener('click', function () { dlg.showModal(); });
     });
+    var tile = document.querySelector('.feature-teaser');
+    if (tile && Date.now() >= new Date(tile.dataset.release).getTime()) {
+      tile.querySelector('.eyebrow').textContent = tile.dataset.nowEyebrow;
+      tile.querySelector('.teaser-link').textContent = tile.dataset.nowLink;
+    }
     dlg.querySelector('.teaser-close').addEventListener('click', function () { dlg.close(); });
     dlg.addEventListener('click', function (e) { if (e.target === dlg) dlg.close(); });
     dlg.addEventListener('close', function () { frame.innerHTML = initial; });
