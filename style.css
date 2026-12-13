@@ -298,7 +298,8 @@ button.play-badge:hover { transform: scale(1.1); }
 .ski { position: relative; overflow: hidden; padding: clamp(70px, 10vw, 120px) clamp(20px, 5vw, 64px); background: linear-gradient(180deg, #0a1626 0%, #12304f 55%, #0b1a2c 100%); border-block: 1px solid rgba(150, 215, 255, .18); }
 .ski::before { content: ""; position: absolute; width: 700px; height: 700px; right: -200px; top: -250px; background: radial-gradient(circle, rgba(255, 150, 60, .35), transparent 62%); }
 .ski-inner { position: relative; z-index: 1; max-width: 1280px; margin: 0 auto; }
-.ski-head { max-width: 720px; margin-bottom: 44px; }
+.ski-head { margin-bottom: 44px; }
+.ski-head > :not(.cta) { max-width: 720px; }
 .ski .eyebrow { color: #8fd3ff; }
 .ski h2 { font-size: clamp(2.4rem, 6.5vw, 5rem); line-height: 1; margin-bottom: 18px; }
 .outline-ice { color: transparent; -webkit-text-stroke: 2px #8fd3ff; }
