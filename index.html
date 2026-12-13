@@ -30,7 +30,7 @@
   <meta property="og:locale:alternate" content="en_US">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" type="image/svg+xml" href="assets/logo-mark.svg">
-  <link rel="stylesheet" href="style.css?v=20261224">
+  <link rel="stylesheet" href="style.css?v=20261225">
 </head>
 <body>
 
@@ -583,7 +583,7 @@
   })();
 </script>
 <script>
-  // Apres-Ski-Songs im Dialog abspielen: YouTube erst nach Klick auf Play laden (Datenschutz)
+  // Songs und Releases im Dialog abspielen: YouTube erst nach Klick auf Play laden (Datenschutz)
   (function () {
     var dlg = document.getElementById('video-dialog');
     if (!dlg || !dlg.showModal) return;
@@ -592,16 +592,19 @@
     var initial = frame.innerHTML;
     var current = null;
     function reset() { frame.innerHTML = initial; img = frame.querySelector('img'); }
-    document.querySelectorAll('.ski-card').forEach(function (a) {
+    document.querySelectorAll('.ski-card, .release .cover, .release .link').forEach(function (a) {
       a.addEventListener('click', function (e) {
         if (e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
         var id;
         try { id = new URL(a.href).searchParams.get('v'); } catch (x) { return; }
         if (!id) return;
         e.preventDefault();
-        current = { id: id, title: a.querySelector('.ski-title').textContent };
-        img.src = a.querySelector('img').src;
-        img.alt = a.querySelector('img').alt;
+        var card = a.closest('.ski-card, .release');
+        var t = card.querySelector('.ski-title') || card.querySelector('h3');
+        var ci = card.querySelector('img');
+        current = { id: id, title: t.textContent };
+        img.src = ci.src;
+        img.alt = ci.alt || t.textContent;
         dlg.querySelector('.video-dialog-title').textContent = current.title;
         dlg.querySelector('.video-dialog-yt').href = a.href;
         dlg.showModal();
