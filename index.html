@@ -30,7 +30,7 @@
   <meta property="og:locale:alternate" content="en_US">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" type="image/svg+xml" href="assets/logo-mark.svg">
-  <link rel="stylesheet" href="style.css?v=20261220">
+  <link rel="stylesheet" href="style.css?v=20261221">
 </head>
 <body>
 
@@ -116,7 +116,7 @@
           </div>
           <h3 class="soon-title">Süper Dupa Dupa Girl <span class="nowrap">(feat. AK-XEL)</span></h3>
           <p class="soon-meta">DJ Fred von Malle</p>
-          <a class="btn soon-btn" href="https://distrokid.com/hyperfollow/djfredvonmalle/sper-dupa-dupa-girl-feat-ak-xel?ref=release" target="_blank" rel="noopener">Pre-Save</a>
+          <div class="soon-actions"><a class="btn soon-btn" href="https://distrokid.com/hyperfollow/djfredvonmalle/sper-dupa-dupa-girl-feat-ak-xel?ref=release" target="_blank" rel="noopener">Pre-Save</a><button class="btn btn-ghost soon-teaser-btn" type="button" data-teaser-open>▶ Teaser</button></div>
         </article>
       </div>
     </div>
@@ -438,6 +438,15 @@
     </div>
   </section>
 
+<dialog class="teaser-dialog" id="teaser-dialog" aria-label="Teaser: Süper Dupa Dupa Girl">
+  <button class="teaser-close" type="button" aria-label="Schließen">×</button>
+  <div class="teaser-frame" data-teaser-id="IAmZBnWA7OU" data-title="DJ Fred von Malle – Süper Dupa Dupa Girl (Teaser)">
+    <img src="assets/releases/teaser-sueper-dupa-dupa-girl.jpg" alt="Teaser: Süper Dupa Dupa Girl (feat. AK-XEL) – DJ Fred von Malle" width="360" height="640">
+    <button class="play-badge" type="button" aria-label="Teaser abspielen"></button>
+  </div>
+  <p class="consent-note">Mit Klick auf Play wird das Video von YouTube geladen und es werden Daten an YouTube übertragen. <a href="datenschutz.html#youtube">Mehr dazu</a></p>
+</dialog>
+
 </main>
 
 <footer class="footer">
@@ -513,6 +522,31 @@
         var b = c.querySelector('.italo-btn'); b.textContent = b.dataset.now;
         c.querySelector('.italo-when').textContent = b.dataset.now;
       }
+    });
+  })();
+</script>
+<script>
+  // Teaser-Dialog: YouTube erst nach Klick auf Play laden (Datenschutz)
+  (function () {
+    var dlg = document.getElementById('teaser-dialog');
+    if (!dlg || !dlg.showModal) return;
+    var frame = dlg.querySelector('.teaser-frame');
+    var initial = frame.innerHTML;
+    document.querySelectorAll('[data-teaser-open]').forEach(function (b) {
+      b.addEventListener('click', function () { dlg.showModal(); });
+    });
+    dlg.querySelector('.teaser-close').addEventListener('click', function () { dlg.close(); });
+    dlg.addEventListener('click', function (e) { if (e.target === dlg) dlg.close(); });
+    dlg.addEventListener('close', function () { frame.innerHTML = initial; });
+    frame.addEventListener('click', function (e) {
+      if (!e.target.closest('.play-badge')) return;
+      var f = document.createElement('iframe');
+      f.src = 'https://www.youtube-nocookie.com/embed/' + frame.dataset.teaserId + '?autoplay=1&rel=0&playsinline=1';
+      f.title = frame.dataset.title;
+      f.allow = 'accelerometer; autoplay; encrypted-media; picture-in-picture; fullscreen';
+      f.allowFullscreen = true;
+      frame.innerHTML = '';
+      frame.appendChild(f);
     });
   })();
 </script>
