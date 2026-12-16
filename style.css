@@ -414,3 +414,4 @@ button.play-badge:hover { transform: scale(1.1); }
 .video-dialog-frame .play-badge { position: absolute; left: 50%; top: 50%; width: 72px; height: 72px; margin: -36px 0 0 -36px; }
 .video-dialog .consent-note { margin: 12px 2px 6px; }
 .video-dialog-yt { display: inline-block; margin: 2px; }
+.ai-note { font-size: .9rem; color: var(--muted); border-left: 3px solid var(--line); padding-left: 12px; margin-top: 14px; }
