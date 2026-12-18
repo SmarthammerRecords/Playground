@@ -23,7 +23,7 @@
   <meta property="og:locale:alternate" content="de_DE">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" type="image/svg+xml" href="../assets/logo-mark.svg">
-  <link rel="stylesheet" href="../style.css?v=20261229">
+  <link rel="stylesheet" href="../style.css?v=20261230">
 </head>
 <body>
 
@@ -272,20 +272,22 @@
     </div>
     <div class="grid releases">
       <article class="card release">
-        <a class="cover c1 sq" href="https://distrokid.com/hyperfollow/djfredvonmalle/sper-dupa-dupa-girl-feat-ak-xel?ref=release" target="_blank" rel="noopener" aria-label="Süper Dupa Dupa Girl – Listen now">
+        <a class="cover c1 sq" href="https://www.youtube.com/watch?v=mEzm91hDbrI" target="_blank" rel="noopener" aria-label="Süper Dupa Dupa Girl – Listen now">
           <img src="../assets/releases/sueper-dupa-dupa-girl.jpg" alt="Cover: Süper Dupa Dupa Girl (feat. AK-XEL)" loading="lazy" width="640" height="640"><span class="badge">New</span>
         </a>
         <h3>Süper Dupa Dupa Girl</h3>
         <p class="meta">Audio · DJ Fred von Malle feat. AK-XEL</p>
-        <a class="link" href="https://distrokid.com/hyperfollow/djfredvonmalle/sper-dupa-dupa-girl-feat-ak-xel?ref=release" target="_blank" rel="noopener">Listen now →</a>
+        <a class="link" href="https://www.youtube.com/watch?v=mEzm91hDbrI" target="_blank" rel="noopener">Listen now →</a>
+        <a class="link link-alt" href="https://distrokid.com/hyperfollow/djfredvonmalle/sper-dupa-dupa-girl-feat-ak-xel?ref=release" target="_blank" rel="noopener">All platforms →</a>
       </article>
       <article class="card release">
-        <a class="cover c2 sq" href="https://distrokid.com/hyperfollow/freddismart/da-wuide-stoabock-von-tirol?ref=release" target="_blank" rel="noopener" aria-label="Da wuide Stoabock von Tirol – Listen now">
+        <a class="cover c2 sq" href="https://www.youtube.com/watch?v=FlBVt1NdU4Q" target="_blank" rel="noopener" aria-label="Da wuide Stoabock von Tirol – Listen now">
           <img src="../assets/releases/da-wuide-stoabock-von-tirol.jpg" alt="Cover: Da wuide Stoabock von Tirol" loading="lazy" width="640" height="640"><span class="badge">New</span>
         </a>
         <h3>Da wuide Stoabock von Tirol</h3>
         <p class="meta">Audio · Freddi Smart</p>
-        <a class="link" href="https://distrokid.com/hyperfollow/freddismart/da-wuide-stoabock-von-tirol?ref=release" target="_blank" rel="noopener">Listen now →</a>
+        <a class="link" href="https://www.youtube.com/watch?v=FlBVt1NdU4Q" target="_blank" rel="noopener">Listen now →</a>
+        <a class="link link-alt" href="https://distrokid.com/hyperfollow/freddismart/da-wuide-stoabock-von-tirol?ref=release" target="_blank" rel="noopener">All platforms →</a>
       </article>
       <article class="card release">
         <a class="cover c1" href="https://www.youtube.com/watch?v=3ypiDgCc-0A" target="_blank" rel="noopener" aria-label="Ischgl Mei Braut (Party Remix) – watch on YouTube">
@@ -591,6 +593,7 @@
         var ci = card.querySelector('img');
         current = { id: id, title: t.textContent };
         img.src = ci.src;
+        img.style.objectFit = card.querySelector('.sq') ? 'contain' : '';
         img.alt = ci.alt || t.textContent;
         dlg.querySelector('.video-dialog-title').textContent = current.title;
         dlg.querySelector('.video-dialog-yt').href = a.href;

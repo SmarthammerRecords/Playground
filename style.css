@@ -423,3 +423,6 @@ button.play-badge:hover { transform: scale(1.1); }
 .teaser-thumb.is-square { aspect-ratio: 1; }
 .link-btn { background: none; border: 0; padding: 0; font: inherit; color: inherit; cursor: pointer; text-decoration: underline; }
 .soon-cards.soon-single { grid-template-columns: minmax(0, 360px); }
+.release .link-alt { display: block; margin-top: 6px; color: var(--muted); font-size: .85rem; font-weight: 600; }
+.release .link-alt:hover { color: var(--text); }
+.video-dialog-frame { background: #000; }
