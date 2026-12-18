@@ -426,3 +426,4 @@ button.play-badge:hover { transform: scale(1.1); }
 .release .link-alt { display: block; margin-top: 6px; color: var(--muted); font-size: .85rem; font-weight: 600; }
 .release .link-alt:hover { color: var(--text); }
 .video-dialog-frame { background: #000; }
+.soon-when { color: var(--accent-2); font-weight: 700; font-size: .85rem; letter-spacing: .06em; text-transform: uppercase; margin: -8px 0 14px; }
