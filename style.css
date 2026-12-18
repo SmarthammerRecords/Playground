@@ -415,3 +415,11 @@ button.play-badge:hover { transform: scale(1.1); }
 .video-dialog .consent-note { margin: 12px 2px 6px; }
 .video-dialog-yt { display: inline-block; margin: 2px; }
 .ai-note { font-size: .9rem; color: var(--muted); border-left: 3px solid var(--line); padding-left: 12px; margin-top: 14px; }
+
+/* Release-Tag 18.12.: quadratische Cover, Einzelkarte im Demnaechst-Block */
+.cover.sq, .feature-cover.sq { background: #1b1b27; }
+.cover.sq img, .feature-cover.sq img { object-fit: contain; }
+.feature-cover.sq { aspect-ratio: 16/10; }
+.teaser-thumb.is-square { aspect-ratio: 1; }
+.link-btn { background: none; border: 0; padding: 0; font: inherit; color: inherit; cursor: pointer; text-decoration: underline; }
+.soon-cards.soon-single { grid-template-columns: minmax(0, 360px); }
