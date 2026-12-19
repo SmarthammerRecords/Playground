@@ -30,7 +30,7 @@
   <meta property="og:locale:alternate" content="en_US">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" type="image/svg+xml" href="assets/logo-mark.svg">
-  <link rel="stylesheet" href="style.css?v=20270105">
+  <link rel="stylesheet" href="style.css?v=20270106">
 </head>
 <body>
 
@@ -645,7 +645,7 @@
       var old = tile.querySelector('.tile-teaser'); if (old) old.remove();
       if (cur.teaserSet) {
         var tb = document.createElement('button');
-        tb.className = 'link link-btn tile-teaser'; tb.type = 'button'; tb.dataset.teaserSet = cur.teaserSet; tb.textContent = '▶ Teaser';
+        tb.className = 'btn btn-small btn-ghost tile-teaser'; tb.type = 'button'; tb.dataset.teaserSet = cur.teaserSet; tb.textContent = '▶ Teaser';
         tile.querySelector('.teaser-actions').appendChild(tb);
         bindSet(tb);
       }
