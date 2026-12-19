@@ -30,7 +30,7 @@
   <meta property="og:locale:alternate" content="en_US">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" type="image/svg+xml" href="assets/logo-mark.svg">
-  <link rel="stylesheet" href="style.css?v=20270103">
+  <link rel="stylesheet" href="style.css?v=20270104">
 </head>
 <body>
 
@@ -601,10 +601,27 @@
       if (!SETS[set] || !latest(set)) { btn.hidden = true; return; }
       btn.hidden = false;
       btn.addEventListener('click', function () {
-        var cur = latest(set), S = SETS[set];
-        frame.dataset.teaserId = cur.id; frame.dataset.title = S.title;
-        var img = frame.querySelector('img'); img.src = S.poster; img.alt = S.alt; img.style.objectFit = 'contain';
+        var S = SETS[set], now = Date.now();
+        var avail = S.items.filter(function (it) { return new Date(it.from).getTime() <= now; });
+        var tabs = dlg.querySelector('.teaser-tabs');
+        if (tabs) tabs.remove();
+        function show(idx) {
+          frame.innerHTML = initial;
+          frame.dataset.teaserId = avail[idx].id; frame.dataset.title = S.title;
+          var img = frame.querySelector('img'); img.src = S.poster; img.alt = S.alt; img.style.objectFit = 'contain';
+          if (tabs) [].forEach.call(tabs.children, function (t, k) { t.classList.toggle('is-active', k === idx); });
+        }
+        if (avail.length > 1) {
+          tabs = document.createElement('div'); tabs.className = 'teaser-tabs';
+          avail.forEach(function (it, k) {
+            var t = document.createElement('button'); t.type = 'button'; t.textContent = 'Teaser ' + (k + 1);
+            t.addEventListener('click', function () { show(k); });
+            tabs.appendChild(t);
+          });
+          frame.parentNode.insertBefore(tabs, frame.nextSibling);
+        }
         dlg.setAttribute('aria-label', S.title);
+        show(avail.length - 1);
         dlg.showModal();
       });
     }
@@ -634,7 +651,7 @@
     }
     dlg.querySelector('.teaser-close').addEventListener('click', function () { dlg.close(); });
     dlg.addEventListener('click', function (e) { if (e.target === dlg) dlg.close(); });
-    dlg.addEventListener('close', function () { frame.innerHTML = initial; frame.dataset.teaserId = defId; frame.dataset.title = defTitle; dlg.setAttribute('aria-label', defLabel); });
+    dlg.addEventListener('close', function () { var tb = dlg.querySelector('.teaser-tabs'); if (tb) tb.remove(); frame.innerHTML = initial; frame.dataset.teaserId = defId; frame.dataset.title = defTitle; dlg.setAttribute('aria-label', defLabel); });
     frame.addEventListener('click', function (e) {
       if (!e.target.closest('.play-badge')) return;
       var f = document.createElement('iframe');
