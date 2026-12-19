@@ -438,3 +438,14 @@ button.play-badge:hover { transform: scale(1.1); }
 .soon-actions .soon-teaser-btn { border-color: var(--accent-2); }
 .tile-teaser { border-color: var(--accent-2); color: var(--text); }
 @media (max-width: 1280px) and (min-width: 1051px) { .soon-actions { flex-wrap: wrap; } }
+
+/* DJ-Seite */
+.dj-lead { font-size: 1.2rem; color: var(--text); }
+.dj-cta { margin: 26px 0 8px; }
+.dj .btn { border-bottom: 0; color: #0b0b0f; }
+.dj .btn-ghost { color: var(--text); border: 1px solid var(--line); }
+.dj-list { list-style: none; padding: 0; margin: 0; }
+.dj-list li a { display: flex; justify-content: space-between; gap: 14px; align-items: baseline; padding: 14px 4px; border-bottom: 1px solid var(--line); color: var(--text); }
+.dj-list li a:hover span { color: var(--accent-2); }
+.dj-list em { font-style: normal; color: var(--accent-2); font-size: .9rem; white-space: nowrap; }
+.dj-note { font-size: .9rem; margin-top: 24px; }
