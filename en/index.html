@@ -23,7 +23,7 @@
   <meta property="og:locale:alternate" content="de_DE">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" type="image/svg+xml" href="../assets/logo-mark.svg">
-  <link rel="stylesheet" href="../style.css?v=20270104">
+  <link rel="stylesheet" href="../style.css?v=20270105">
 </head>
 <body>
 
@@ -580,13 +580,14 @@
     var frame = dlg.querySelector('.teaser-frame');
     var initial = frame.innerHTML;
     var defId = frame.dataset.teaserId, defTitle = frame.dataset.title, defLabel = dlg.getAttribute('aria-label');
+    var PREVIEW = /teaser/.test(location.search);
     var SETS = {
       servus: { title: "Servus, Baba und Bussi Bussi (teaser)", alt: "Teaser: Servus, Baba und Bussi Bussi (Party Rave Mix) – Freddi Smart", poster: '../assets/releases/servus-baba-bussi-bussi.jpg',
         items: [ { id: '6vj5833mhGU', from: '2026-12-20T11:30:00+01:00' }, { id: '5O-fkp3e5v0', from: '2026-12-26T11:30:00+01:00' } ] }
     };
     function latest(set) {
       var now = Date.now(), best = null;
-      SETS[set].items.forEach(function (it) { if (new Date(it.from).getTime() <= now) best = it; });
+      SETS[set].items.forEach(function (it) { if (PREVIEW || new Date(it.from).getTime() <= now) best = it; });
       return best;
     }
     function bindSet(btn) {
@@ -595,7 +596,7 @@
       btn.hidden = false;
       btn.addEventListener('click', function () {
         var S = SETS[set], now = Date.now();
-        var avail = S.items.filter(function (it) { return new Date(it.from).getTime() <= now; });
+        var avail = S.items.filter(function (it) { return PREVIEW || new Date(it.from).getTime() <= now; });
         var tabs = dlg.querySelector('.teaser-tabs');
         if (tabs) tabs.remove();
         function show(idx) {
