@@ -449,3 +449,12 @@ button.play-badge:hover { transform: scale(1.1); }
 .dj-list li a:hover span { color: var(--accent-2); }
 .dj-list em { font-style: normal; color: var(--accent-2); font-size: .9rem; white-space: nowrap; }
 .dj-note { font-size: .9rem; margin-top: 24px; }
+
+/* Hero-Kachel 1 als Teaser */
+button.feature-cover { display: block; width: 100%; border: 0; padding: 0; cursor: pointer; }
+.feature-teaser-live { border-color: var(--accent-2); box-shadow: 0 0 0 1px var(--accent-2), 0 18px 60px rgba(255, 140, 40, .25); }
+.feature-teaser-live .feature-cover .play-badge { width: 84px; height: 84px; margin: -42px 0 0 -42px; animation: pulse 2s ease-in-out infinite; }
+.feature-teaser-live .feature-cover .play-badge::after { left: 33px; top: 25px; border-left-width: 24px; border-block-width: 17px; }
+@keyframes pulse { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.08); } }
+@media (prefers-reduced-motion: reduce) { .feature-teaser-live .feature-cover .play-badge { animation: none; } }
+.feature[hidden] { display: none; }
