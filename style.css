@@ -458,3 +458,4 @@ button.feature-cover { display: block; width: 100%; border: 0; padding: 0; curso
 @keyframes pulse { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.08); } }
 @media (prefers-reduced-motion: reduce) { .feature-teaser-live .feature-cover .play-badge { animation: none; } }
 .feature[hidden] { display: none; }
+[data-teaser-set][hidden], .btn[hidden], .link-btn[hidden] { display: none !important; }
