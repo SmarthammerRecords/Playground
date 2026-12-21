@@ -13,7 +13,7 @@
     // Auto-Erkennung ohne Speicherung: Englisch-Browser -> /en/, ?l=de unterdrückt die Weiterleitung
     (function () {
       var l = (navigator.languages && navigator.languages[0]) || navigator.language || '';
-      if (/^en/i.test(l) && !/[?&]l=de\b/.test(location.search)) location.replace('en/index.html' + (/[?&]italo\b/.test(location.search) ? '?italo' : '') + location.hash);
+      if (/^en/i.test(l) && !/[?&]l=de\b/.test(location.search)) location.replace('en/index.html' + (function () { var q = []; if (/[?&]italo\b/.test(location.search)) q.push('italo'); if (/[?&]teaser\b/.test(location.search)) q.push('teaser'); return q.length ? '?' + q.join('&') : ''; })() + location.hash);
     })();
   </script>
   <meta name="theme-color" content="#0b0b0f">
