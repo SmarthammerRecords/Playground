@@ -2,7 +2,9 @@
 .preview-bar { position: fixed; left: 50%; bottom: 14px; transform: translateX(-50%); z-index: 60; margin: 0 !important; padding: 8px 18px; border-radius: 999px; background: #fff; color: #0b0b0f !important; font-size: .82rem !important; font-weight: 700; white-space: nowrap; pointer-events: none; }
 
 .song-hero { border-color: var(--accent-2); box-shadow: 0 0 0 1px var(--accent-2), 0 18px 60px rgba(255, 140, 40, .25); }
-.song-hero .feature-cover { aspect-ratio: 3 / 2; }
+.song-hero .feature-cover { aspect-ratio: 1; }
+/* Play-Knopf in die Ecke, damit das Gesicht frei bleibt */
+.song-hero .play-badge { left: auto; top: auto; right: 16px; bottom: 16px; margin: 0; }
 .song-links { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
 .song-links .btn { white-space: nowrap; }
 .song-links .btn-ghost { color: var(--text) !important; }
@@ -54,4 +56,3 @@
 }
 
 .tile-teaser { color: var(--text) !important; }
-.ski-img img[src*="schneehaserl-motiv"], .release .cover img[src*="schneehaserl-motiv"] { object-fit: contain; background: #4d86a0; }
