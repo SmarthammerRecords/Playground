@@ -1,0 +1,57 @@
+/* Neue Fassung der Startseite (Vorschau) */
+.preview-bar { position: fixed; left: 50%; bottom: 14px; transform: translateX(-50%); z-index: 60; margin: 0 !important; padding: 8px 18px; border-radius: 999px; background: #fff; color: #0b0b0f !important; font-size: .82rem !important; font-weight: 700; white-space: nowrap; pointer-events: none; }
+
+.song-hero { border-color: var(--accent-2); box-shadow: 0 0 0 1px var(--accent-2), 0 18px 60px rgba(255, 140, 40, .25); }
+.song-hero .feature-cover { aspect-ratio: 3 / 2; }
+.song-links { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+.song-links .btn { white-space: nowrap; }
+.song-links .btn-ghost { color: var(--text) !important; }
+
+.ski-grid.is-short.has-more .ski-card:nth-child(n+7) { display: none; }
+.ski-grid { grid-template-columns: repeat(3, 1fr); }
+.ski-more { display: block; margin: 28px auto 0; font: inherit; font-weight: 700; cursor: pointer; }
+.contact .cta { justify-content: center; }
+.play { flex: none; }
+
+.menu { display: none; position: relative; }
+.menu summary { list-style: none; width: 44px; height: 44px; display: grid; place-items: center; border: 1px solid var(--line); border-radius: 12px; cursor: pointer; }
+.menu summary::-webkit-details-marker { display: none; }
+.menu summary span, .menu summary span::before, .menu summary span::after { display: block; width: 20px; height: 2px; background: var(--text); border-radius: 2px; }
+.menu summary span { position: relative; }
+.menu summary span::before, .menu summary span::after { content: ""; position: absolute; left: 0; }
+.menu summary span::before { top: -6px; }
+.menu summary span::after { top: 6px; }
+.menu-list { position: absolute; right: 0; top: 54px; min-width: 220px; padding: 8px; background: #14141c; border: 1px solid var(--line); border-radius: 16px; box-shadow: 0 20px 60px rgba(0, 0, 0, .6); }
+.menu-list a { display: block; padding: 12px 14px; border-radius: 10px; font-weight: 600; color: var(--text); }
+
+@media (max-width: 860px) {
+  .menu { display: block; }
+  .nav nav > a.btn[href="#contact"] { display: none; }
+  .feature-teaser { order: 0; }
+}
+@media (max-width: 760px) { .ski-grid { grid-template-columns: repeat(2, 1fr); } }
+@media (max-width: 560px) {
+  .hero .avatars, .hero-inner .cta { display: none; }
+  .hero-inner .lead { margin-bottom: 0; }
+  /* Songs und Releases als kompakte Zeilen */
+  .ski-grid { grid-template-columns: 1fr; gap: 10px; }
+  .ski-card { display: grid; grid-template-columns: 116px 1fr; column-gap: 14px; align-items: center; padding: 8px; }
+  .ski-card .ski-img { grid-row: 1 / 3; margin: 0; }
+  .ski-card .ski-title { align-self: end; padding: 0; }
+  .ski-card .ski-meta { align-self: start; padding: 0; }
+  .ski-more { width: 100%; }
+  .releases { gap: 10px; }
+  .release { display: grid; grid-template-columns: 116px 1fr; column-gap: 14px; padding: 10px; align-content: center; }
+  .release .cover { grid-row: 1 / 5; margin: 0; align-self: center; }
+  .release h3 { font-size: 1.05rem; }
+  .release .meta { margin-bottom: 4px; }
+  .release .badge { top: 6px; left: 6px; padding: 2px 7px; font-size: .6rem; }
+  /* Artists zum Wischen */
+  .artists { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; margin: 0 -20px; padding: 0 20px 12px; }
+  .artists > * { flex: 0 0 80%; scroll-snap-align: center; }
+  .video-panel .video-frame { aspect-ratio: auto; min-height: 260px; }
+  .video-panel .video-frame iframe { aspect-ratio: 16 / 9; height: auto; }
+}
+
+.tile-teaser { color: var(--text) !important; }
+.ski-img img[src*="schneehaserl-motiv"], .release .cover img[src*="schneehaserl-motiv"] { object-fit: contain; background: #4d86a0; }
