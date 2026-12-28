@@ -524,3 +524,7 @@ button.feature-cover { display: block; width: 100%; border: 0; padding: 0; curso
 
 /* Kopfbereich darf nie seitlich verrutschen (z. B. beim Zurueckspringen) */
 .hero, .ski { overflow: clip; }
+
+/* Neueste Releases nach Datum, Mix-Video */
+.release[hidden], .badge[hidden] { display: none; }
+.video-side .video-more { margin: 18px 0 0; }
